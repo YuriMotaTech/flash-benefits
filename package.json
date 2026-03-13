@@ -1,0 +1,21 @@
+{
+  "name": "flash-benefits",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Full-stack study project simulating a flexible corporate benefits platform (Flash-like) with NestJS, Next.js, MongoDB, Redis and BullMQ.",
+  "scripts": {
+    "lint": "echo \"Define root lint scripts or run lint per package\"",
+    "test": "echo \"Run tests from backend/ and frontend/ packages\""
+  },
+  "keywords": [
+    "nest",
+    "nextjs",
+    "benefits",
+    "flash",
+    "node",
+    "typescript"
+  ],
+  "author": "Yuri Mota",
+  "license": "MIT"
+}
+
