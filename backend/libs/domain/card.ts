@@ -24,20 +24,42 @@ export class Card {
     initialBalances: InitialBalances,
     transactions: Transaction[] = [],
   ): Card {
+    const balances = Card.buildBalanceMap(initialBalances);
+    return new Card(id, companyId, employeeId, active, balances, [
+      ...transactions,
+    ]);
+  }
+
+  /**
+   * Rebuilds a card from persistence (Mongo, etc.) including prior approved transactions.
+   */
+  static rehydrate(
+    id: string,
+    companyId: string,
+    employeeId: string,
+    active: boolean,
+    balances: InitialBalances,
+    transactions: Transaction[],
+  ): Card {
+    const map = Card.buildBalanceMap(balances);
+    return new Card(id, companyId, employeeId, active, map, [...transactions]);
+  }
+
+  private static buildBalanceMap(
+    initialBalances: InitialBalances,
+  ): Map<BenefitCategory, number> {
     const balances = new Map<BenefitCategory, number>();
     for (const [key, cents] of Object.entries(initialBalances)) {
       if (cents === undefined) continue;
       if (!Number.isInteger(cents) || cents < 0) {
         throw new DomainError(
           'INVALID_AMOUNT',
-          'Initial balance must be a non-negative integer (cents)',
+          'Balance must be a non-negative integer (cents)',
         );
       }
       balances.set(key as BenefitCategory, cents);
     }
-    return new Card(id, companyId, employeeId, active, balances, [
-      ...transactions,
-    ]);
+    return balances;
   }
 
   getBalance(category: BenefitCategory): number {

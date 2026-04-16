@@ -3,7 +3,7 @@ import { Card } from './card';
 import { Company } from './company';
 import type { DomainErrorCode } from './domain-error';
 import { DomainError } from './domain-error';
-import { TransactionStatus } from './transaction';
+import { Transaction, TransactionStatus } from './transaction';
 
 function expectThrowsCode(fn: () => void, code: DomainErrorCode): void {
   try {
@@ -177,5 +177,31 @@ describe('Card.requestPurchase', () => {
         }),
       'MONTHLY_LIMIT_EXCEEDED',
     );
+  });
+});
+
+describe('Card.rehydrate', () => {
+  it('restores balances and transaction history', () => {
+    const at = new Date('2026-03-01T10:00:00.000Z');
+    const tx = new Transaction(
+      'tx-1',
+      'card-1',
+      BenefitCategory.MEAL,
+      1_000,
+      TransactionStatus.APPROVED,
+      at,
+    );
+    const card = Card.rehydrate(
+      'card-1',
+      'company-1',
+      'emp-1',
+      true,
+      { [BenefitCategory.MEAL]: 9_000 },
+      [tx],
+    );
+
+    expect(card.getBalance(BenefitCategory.MEAL)).toBe(9_000);
+    expect(card.getTransactions()).toHaveLength(1);
+    expect(card.getTransactions()[0].id).toBe('tx-1');
   });
 });

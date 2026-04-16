@@ -19,4 +19,9 @@ export class Company {
     }
     return limits;
   }
+
+  /** Snapshot for persistence (e.g. Mongo document). */
+  getPolicySnapshot(): PolicyByCategory {
+    return { ...this.policyByCategory };
+  }
 }
