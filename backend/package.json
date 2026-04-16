@@ -5,11 +5,11 @@
   "description": "NestJS backend for the Flash Benefits study project.",
   "main": "dist/apps/api-gateway/main.js",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node ./node_modules/typescript/bin/tsc -p tsconfig.build.json",
     "start": "node dist/apps/api-gateway/main.js",
     "start:dev": "ts-node-dev --respawn --transpile-only apps/api-gateway/src/main.ts",
     "lint": "eslint \"{apps,libs}/**/*.{ts,tsx}\"",
-    "test": "jest"
+    "test": "node ./node_modules/jest/bin/jest.js"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.0",
@@ -21,6 +21,7 @@
     "rxjs": "^7.8.0"
   },
   "devDependencies": {
+    "@types/jest": "^29.5.0",
     "@types/node": "^20.0.0",
     "eslint": "^9.0.0",
     "jest": "^29.0.0",
