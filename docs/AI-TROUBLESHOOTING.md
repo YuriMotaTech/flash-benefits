@@ -27,4 +27,9 @@ so future AI runs can avoid repeating the same problems.
 
 ## Entries
 
-<!-- Add numbered entries here over time as relevant issues appear. -->
+1. **Preferred communication style (global)**
+   - What matters: the assistant should avoid “AI mannerisms” such as emojis,
+     excessive small talk and over-explaining.
+   - Expected behavior: keep answers direct, technical and concise, prioritizing
+     clean code and solid documentation over decorative wording.
+
